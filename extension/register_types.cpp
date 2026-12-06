@@ -4,9 +4,6 @@
 namespace godot {
 
 void register_sandbox_bridge();
-#ifdef PHYSICS_SANDBOX_HAS_DROP
-void register_drop_probe();
-#endif
 
 }
 
@@ -17,9 +14,6 @@ void initialize_physics_sandbox(godot::ModuleInitializationLevel level) {
         return;
     }
     godot::register_sandbox_bridge();
-#ifdef PHYSICS_SANDBOX_HAS_DROP
-    godot::register_drop_probe();
-#endif
 }
 
 void uninitialize_physics_sandbox(godot::ModuleInitializationLevel) {}
