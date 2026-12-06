@@ -2,8 +2,8 @@ extends Node3D
 
 signal ball_spawn_requested(position_m: Vector3, mass_kg: float, diameter_m: float)
 
-const ForceVectors = preload("res://force_vectors.gd")
-const FORCE_VECTORS_SCENE = preload("res://force_vectors.tscn")
+const ForceVectors = preload("res://game/force_vectors.gd")
+const FORCE_VECTORS_SCENE = preload("res://game/force_vectors.tscn")
 const SIMULATION_SPEEDS: Array[float] = [1.0, 0.25, 0.1]
 const CM_PER_METRE := 100.0
 

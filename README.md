@@ -21,7 +21,7 @@ scons -j4 platform=linux target=template_debug
 godot --headless --path . --import
 ```
 
-Open the project in Godot, select `sandbox.tscn`, and press **F6** to run that scene. If Godot was open while you rebuilt the extension, restart the editor so it loads the new library.
+Open the project in Godot, open `game/sandbox.tscn`, and press **F6** to run that scene. If Godot was open while you rebuilt the extension, restart the editor so it loads the new library.
 
 ## Try an experiment: air vs. vacuum
 
@@ -29,4 +29,8 @@ Open the project in Godot, select `sandbox.tscn`, and press **F6** to run that s
 2. Press **Esc** to release the mouse. Open **World settings**, set **Air density** to `0`, and press **Enter** to apply it.
 3. Drop another ball from the same height without changing its size or mass. What happens to the drag arrow when there’s no air?
 
-The simulation code lives in [`c++/`](c++/). It can be compiled separately from Godot, so you can test the physics without opening the scene.
+## Project layout
+
+- [`physics/`](physics/) — C++ simulation code. It can be compiled and tested without Godot.
+- [`game/`](game/) — Godot scenes, scripts, and assets.
+- [`extension/`](extension/) — the bridge that lets Godot call the C++ simulation.

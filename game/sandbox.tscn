@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://sandbox.gd" id="1_sandbox"]
-[ext_resource type="Script" path="res://player_controller.gd" id="2_player"]
-[ext_resource type="Shader" path="res://sandbox_floor.gdshader" id="3_floor"]
+[ext_resource type="Script" path="res://game/sandbox.gd" id="1_sandbox"]
+[ext_resource type="Script" path="res://game/player_controller.gd" id="2_player"]
+[ext_resource type="Shader" path="res://game/sandbox_floor.gdshader" id="3_floor"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_floor"]
 shader = ExtResource("3_floor")

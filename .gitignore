@@ -6,6 +6,3 @@
 /.sconsign.dblite
 /extension/bin/
 /third_party/godot-cpp/
-
-# Local practice executable
-/practice/force_list
