@@ -1,0 +1,8 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local GDExtension build files
+/.sconsign.dblite
+/extension/bin/
+/third_party/godot-cpp/

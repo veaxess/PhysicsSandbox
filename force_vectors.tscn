@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://force_vectors.gd" id="1_vectors"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shaft"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.72
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tip"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.28
+radial_segments = 12
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gravity"]
+shading_mode = 0
+no_depth_test = true
+albedo_color = Color(1, 0.24, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drag"]
+shading_mode = 0
+no_depth_test = true
+albedo_color = Color(0.2, 0.85, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_push"]
+shading_mode = 0
+no_depth_test = true
+albedo_color = Color(0.42, 1, 0.48, 1)
+
+[sub_resource type="Gradient" id="Gradient_velocity"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5)
+colors = PackedColorArray(0.48, 0.22, 0.92, 1, 0.95, 0.86, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_velocity"]
+gradient = SubResource("Gradient_velocity")
+width = 8
+height = 128
+fill_to = Vector2(0, 0.25)
+repeat = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_velocity"]
+shading_mode = 0
+no_depth_test = true
+albedo_texture = SubResource("GradientTexture2D_velocity")
+
+[node name="ForceVectors" type="Node3D"]
+script = ExtResource("1_vectors")
+
+[node name="Gravity" type="Node3D" parent="."]
+
+[node name="Shaft" type="MeshInstance3D" parent="Gravity"]
+position = Vector3(0, 0.36, 0)
+material_override = SubResource("StandardMaterial3D_gravity")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_shaft")
+
+[node name="Tip" type="MeshInstance3D" parent="Gravity"]
+position = Vector3(0, 0.86, 0)
+material_override = SubResource("StandardMaterial3D_gravity")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_tip")
+
+[node name="Drag" type="Node3D" parent="."]
+
+[node name="Shaft" type="MeshInstance3D" parent="Drag"]
+position = Vector3(0, 0.36, 0)
+material_override = SubResource("StandardMaterial3D_drag")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_shaft")
+
+[node name="Tip" type="MeshInstance3D" parent="Drag"]
+position = Vector3(0, 0.86, 0)
+material_override = SubResource("StandardMaterial3D_drag")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_tip")
+
+[node name="Push" type="Node3D" parent="."]
+visible = false
+
+[node name="Shaft" type="MeshInstance3D" parent="Push"]
+position = Vector3(0, 0.36, 0)
+material_override = SubResource("StandardMaterial3D_push")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_shaft")
+
+[node name="Tip" type="MeshInstance3D" parent="Push"]
+position = Vector3(0, 0.86, 0)
+material_override = SubResource("StandardMaterial3D_push")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_tip")
+
+[node name="Velocity" type="Node3D" parent="."]
+visible = false
+
+[node name="Shaft" type="MeshInstance3D" parent="Velocity"]
+position = Vector3(0, 0.36, 0)
+material_override = SubResource("StandardMaterial3D_velocity")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_shaft")
+
+[node name="Tip" type="MeshInstance3D" parent="Velocity"]
+position = Vector3(0, 0.86, 0)
+material_override = SubResource("StandardMaterial3D_velocity")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_tip")

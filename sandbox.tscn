@@ -1,0 +1,261 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sandbox.gd" id="1_sandbox"]
+[ext_resource type="Script" path="res://player_controller.gd" id="2_player"]
+[ext_resource type="Shader" path="res://sandbox_floor.gdshader" id="3_floor"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_floor"]
+shader = ExtResource("3_floor")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("ShaderMaterial_floor")
+size = Vector2(20, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor_slab"]
+albedo_color = Color(0.14, 0.18, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor_slab"]
+material = SubResource("StandardMaterial3D_floor_slab")
+size = Vector3(20, 0.19, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ball"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_preview"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 0.85, 1, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ball"]
+albedo_color = Color(1, 0.55, 0.15, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sandbox"]
+sky_top_color = Color(0.17, 0.38, 0.67, 1)
+sky_horizon_color = Color(0.77, 0.86, 0.95, 1)
+sky_curve = 0.22
+ground_bottom_color = Color(0.16, 0.21, 0.30, 1)
+ground_horizon_color = Color(0.77, 0.86, 0.95, 1)
+ground_curve = 0.32
+sun_angle_max = 18.0
+sun_curve = 0.12
+
+[sub_resource type="Sky" id="Sky_sandbox"]
+sky_material = SubResource("ProceduralSkyMaterial_sandbox")
+
+[sub_resource type="Environment" id="Environment_sandbox"]
+background_mode = 2
+sky = SubResource("Sky_sandbox")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.87, 1, 1)
+ambient_light_sky_contribution = 0.35
+ambient_light_energy = 0.55
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lab_panel"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.055, 0.075, 0.11, 0.94)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Sandbox" type="Node3D"]
+script = ExtResource("1_sandbox")
+ball_mesh = SubResource("SphereMesh_ball")
+ball_material = SubResource("StandardMaterial3D_ball")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sandbox")
+
+[node name="SandboxBridge" type="SandboxBridge" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="Slab" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.105, 0)
+mesh = SubResource("BoxMesh_floor_slab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 5)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+current = true
+
+[node name="SpawnPreview" type="MeshInstance3D" parent="Player/Camera3D"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, -2)
+material_override = SubResource("StandardMaterial3D_preview")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_ball")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.88, -0.62, 0)
+light_color = Color(1, 0.92, 0.81, 1)
+light_energy = 0.95
+shadow_enabled = true
+
+[node name="Balls" type="Node3D" parent="."]
+
+[node name="ForceOverlays" type="Node3D" parent="."]
+
+[node name="InspectMarker" type="Label3D" parent="."]
+visible = false
+billboard = 1
+no_depth_test = true
+pixel_size = 0.003
+font_size = 36
+outline_size = 8
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="LabPanel" type="PanelContainer" parent="HUD"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = -12.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lab_panel")
+
+[node name="Readouts" type="VBoxContainer" parent="HUD/LabPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="LabControls" type="Label" parent="HUD/LabPanel/Readouts"]
+layout_mode = 2
+text = "E Spawn · P Pause/Run · . Step · T Speed · I Inspect · R Clear"
+
+[node name="MassSelector" type="HBoxContainer" parent="HUD/LabPanel/Readouts"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="HUD/LabPanel/Readouts/MassSelector"]
+layout_mode = 2
+text = "Next ball mass (kg)"
+
+[node name="Mass" type="SpinBox" parent="HUD/LabPanel/Readouts/MassSelector"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+min_value = 0.01
+max_value = 1000.0
+step = 0.01
+value = 1.0
+
+[node name="DiameterLabel" type="Label" parent="HUD/LabPanel/Readouts/MassSelector"]
+layout_mode = 2
+text = "Diameter (cm)"
+
+[node name="Diameter" type="SpinBox" parent="HUD/LabPanel/Readouts/MassSelector"]
+layout_mode = 2
+custom_minimum_size = Vector2(85, 0)
+min_value = 1.0
+max_value = 200.0
+step = 0.1
+
+[node name="ForceTool" type="HBoxContainer" parent="HUD/LabPanel/Readouts"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="HUD/LabPanel/Readouts/ForceTool"]
+layout_mode = 2
+text = "Hold F · Push (N)"
+
+[node name="Strength" type="SpinBox" parent="HUD/LabPanel/Readouts/ForceTool"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+min_value = 0.1
+max_value = 500.0
+step = 0.1
+value = 10.0
+
+[node name="WorldToggle" type="Button" parent="HUD/LabPanel/Readouts/ForceTool"]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "G World settings"
+
+[node name="SimulationStatus" type="Label" parent="HUD/LabPanel/Readouts"]
+layout_mode = 2
+
+[node name="Inspector" type="Label" parent="HUD/LabPanel/Readouts"]
+visible = false
+layout_mode = 2
+
+[node name="ForceLegend" type="Label" parent="HUD/LabPanel/Readouts"]
+layout_mode = 2
+
+[node name="WorldSettings" type="VBoxContainer" parent="HUD/LabPanel/Readouts"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Fields" type="GridContainer" parent="HUD/LabPanel/Readouts/WorldSettings"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 8
+columns = 2
+
+[node name="GravityLabel" type="Label" parent="HUD/LabPanel/Readouts/WorldSettings/Fields"]
+layout_mode = 2
+text = "Gravity (m/s²)"
+
+[node name="Gravity" type="SpinBox" parent="HUD/LabPanel/Readouts/WorldSettings/Fields"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+max_value = 100.0
+step = 0.001
+
+[node name="DensityLabel" type="Label" parent="HUD/LabPanel/Readouts/WorldSettings/Fields"]
+layout_mode = 2
+text = "Air density (kg/m³)"
+
+[node name="AirDensity" type="SpinBox" parent="HUD/LabPanel/Readouts/WorldSettings/Fields"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+max_value = 20.0
+step = 0.001
+
+[node name="DragLabel" type="Label" parent="HUD/LabPanel/Readouts/WorldSettings/Fields"]
+layout_mode = 2
+text = "Drag coefficient (Cd)"
+
+[node name="DragCoefficient" type="SpinBox" parent="HUD/LabPanel/Readouts/WorldSettings/Fields"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+max_value = 5.0
+step = 0.001
+
+[node name="Reset" type="Button" parent="HUD/LabPanel/Readouts/WorldSettings"]
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+text = "Reset defaults"
+
